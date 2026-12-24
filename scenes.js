@@ -138,6 +138,7 @@ const presets = [
   { q: 'What happens when ripples from two stones meet?', s: waves },
   { q: 'What does z = x² − y² look like?', s: saddle }];
 
+const first = [...presets];
 // Without the AI: understand a few kinds of question by looking for numbers and units.
 function read(q) {
   const s = q.toLowerCase().replace(/²/g, '^2').replace(/³/g, '^3').replace(/−/g, '-'), W = { a: 1, an: 1, one: 1, two: 2, three: 3 };
@@ -153,7 +154,7 @@ function read(q) {
   }
   const eq = /([xy]\s*=\s*[^,;?]+|[^,;?=a-z]*[xy][^,;?=]*=\s*[^,;?]+)/.exec(s.replace(/^.*?\b(?:graph|plot|draw|sketch|curve|show)\b(?:\s+(?:me|the|of|graph|curve|a))*\s*/, ''));
   if (eq) { const sc = plot(eq[1].trim()); if (!check(sc).length) return sc; }
-  for (const [re, i] of [[/double pendulum|chaos/, 5], [/interferen|ripple/, 6], [/\bcarts?\b|momentum/, 3], [/orbit|planet/, 4], [/saddle/, 7]]) if (re.test(s)) return presets[i].s;
+  for (const [re, i] of [[/double pendulum|chaos/, 5], [/interferen|ripple/, 6], [/\bcarts?\b|momentum/, 3], [/orbit|planet/, 4], [/saddle/, 7]]) if (re.test(s)) return first[i].s;
   return null;
 }
 const check = s => { const sc = new Newt.Scene(s); return sc.errors; };

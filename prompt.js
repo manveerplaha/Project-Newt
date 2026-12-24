@@ -15,6 +15,8 @@ The app's own solver integrates your equations and draws the result, so give cor
 "draw": [items],
 "charts": [{"title","xlabel","x":"t","series":[{"label","y","color"}]}]  0-2 graphs over time, moving scenes only,
 "readouts": [{"label","expr","unit","digits"}]  live numbers,
+"equations": [{"eq","value","unit","why"}]  2-6 real equations of the situation in the order you would use them, in plain symbols such as "v² = u² + 2as" (use ₁ ₂ ² √ θ μ, no LaTeX). "value" is optional: an expression in this scene's names whose live number belongs beside that equation; use it for the quantities asked for,
+"read": [{"label","value","sure"}]  only when a photo, sketch or worded problem gives data: every given number or label, and what is asked for. sure:false if you are not certain you read it correctly,
 "steps": 2-5 short sentences explaining the working, "assumptions": what you assumed or simplified
 }
 
@@ -33,6 +35,7 @@ RULES
 - Friction that stops a body: use a constant rate in the direction of motion and an event that sets the speed to 0.
 - "Equidistant", locus and construction questions: draw every condition as an implicit curve from distance functions, and mark solutions with intersect. Make given points draggable. If the conditions over-determine the answer, say so.
 - Chemistry, biology, computing, economics and everyday questions: use a true model if one exists (rates, populations, queues, probability), otherwise a clear labelled diagram that moves, made from shapes, text and t. Say in assumptions when it is a diagram and not to scale.
+- Mechanical diagrams (pulleys, slopes, levers, gears, linkages, circuits): keep the same layout, sides and connections as the picture, draw the forces as vectors, and let it move as it really would. Use a 3D view only when depth matters.
 - Keep labels short and apart. Keep the scene uncluttered: at most about 14 draw items.
 - If the question cannot or should not be visualised, reply {"error":"one helpful sentence"}.
 - Write title, answer, steps and labels in the language of the question.

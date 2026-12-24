@@ -20,5 +20,7 @@ if (!window.claude) {
     rec.onstart = () => on.state?.({ state: 'listening' }); rec.onend = () => on.state?.({ state: 'idle' });
     return { start: async () => rec.start(), stop: async () => rec.stop(), onPartial: f => on.partial = f, onFinal: f => on.final = f, onState: f => on.state = f };
   };
-  window.claude = { use: async n => n === 'downloads' ? downloads : n === 'dictation' ? speech() : n === 'sample' ? (await fetch('/api/ask').then(r => r.json()).catch(() => ({}))).on ? sample : null : null };
+  window.claude = { use: async n => n === 'downloads' ? downloads : n === 'dictation' ? speech() : n === 'sample' ? await ai() : null };
+  // The AI is only on for the teacher site. Say plainly that it is an AI and what not to type.
+  const ai = async () => { if (!(await fetch('/api/ask').then(r => r.json()).catch(() => ({}))).on) return null; document.querySelectorAll('.aiNote').forEach(e => e.hidden = false); return sample; };
 }

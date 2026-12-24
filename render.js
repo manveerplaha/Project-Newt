@@ -40,6 +40,8 @@ class Scene extends Model {
     this.fV = {}; for (const k of ['x', 'y', 'z']) if (Array.isArray(V[k])) this.fV[k] = V[k].map((e, j) => this.c(e, `view.${k}[${j}]`));
     this.charts = (Array.isArray(spec.charts) ? spec.charts : []).slice(0, 3).map((c, i) => ({ c, x: this.c(c.x ?? 't', `charts[${i}].x`), s: (c.series || []).slice(0, 5).map((s, j) => ({ ...s, f: this.c(s.y, `charts[${i}].series[${j}].y`) })) }));
     this.outs = (Array.isArray(spec.readouts) ? spec.readouts : []).slice(0, 8).map((r, i) => ({ ...r, f: this.c(r.expr, `readouts[${i}].expr`) }));
+    // Equations are shown as text; "value" is optional maths that puts a live number beside one.
+    this.eqs = (Array.isArray(spec.equations) ? spec.equations : []).filter(e => e && e.eq).slice(0, 10).map(e => { let f = null; if (e.value != null && e.value !== '') try { f = this.parse(e.value, {}); } catch { } return { ...e, f }; });
     this.moves = this.sN > 0 || this.uses_t();
   }
   uses_t() { const s = JSON.stringify([this.spec.draw, this.spec.defs, this.spec.readouts]); return /(^|[^\w.])t([^\w]|$)/.test(s.replace(/"(label|text|type|name|color|unit)":"[^"{]*"/g, '')); }
