@@ -6,7 +6,7 @@ Ask a question and see it happen. The AI turns a question into a scene (equation
 
 - **Open site:** no settings. All 27 scenes, the tools, Archer, the worked example and simple typed questions. The AI is off.
 - **Teacher site:** a second Vercel project from the same repo, with two Environment Variables:
-  - `TEACHER_CODE`: at least 8 characters. Every page asks for it (any user name, the code as the password).
+  - `NEWT_CODE`: at least 8 characters. Every page asks for it (any user name, the code as the password).
   - `GEMINI_API_KEY`: from Google AI Studio.
 
 Redeploy after changing a variable. Open `/api/ask` on the teacher site to check: `{"on":true}` means it is ready.
@@ -27,5 +27,5 @@ The Gemini API terms say the key holder must be 18 or older and that it must not
 - `prompt.js` the instructions given to the AI
 - `app.js`, `home.js`, `index.html` the page
 - `host.js` provides AI, saving and speech outside claude.ai
-- `middleware.js`, `lib/lock.js` the teacher code
+- `middleware.js`, `lib/lock.js` the Newt code
 - `api/ask.js` passes questions to the AI and keeps the key secret

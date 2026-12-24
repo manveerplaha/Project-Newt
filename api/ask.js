@@ -1,6 +1,6 @@
 // Project Newt: the only code that talks to an AI. It keeps the key secret on the server.
-// In Vercel set: TEACHER_CODE (8+ characters) and GEMINI_API_KEY (or ANTHROPIC_API_KEY).
-// Without a teacher code the AI stays off, because the open site can be used by under-18s.
+// In Vercel set: NEWT_CODE (8+ characters) and GEMINI_API_KEY (or ANTHROPIC_API_KEY).
+// Without a Newt code the AI stays off, because the open site can be used by under-18s.
 import { allowed } from '../lib/lock.js';
 export const config = { maxDuration: 180 };
 
@@ -47,9 +47,9 @@ async function claude(key, messages, image) {
 }
 
 export default async function handler(req, res) {
-  const { GEMINI_API_KEY: g, ANTHROPIC_API_KEY: a, TEACHER_CODE: code = '' } = process.env;
+  const { GEMINI_API_KEY: g, ANTHROPIC_API_KEY: a, NEWT_CODE, TEACHER_CODE } = process.env, code = NEWT_CODE || TEACHER_CODE || '';
   res.setHeader('Cache-Control', 'no-store');
-  const why = !g && !a ? 'No AI key is set' : code.length < 8 ? 'Set TEACHER_CODE to at least 8 characters' : !allowed(req.headers.authorization, code) ? 'The teacher code is needed' : '';
+  const why = !g && !a ? 'No AI key is set' : code.length < 8 ? 'Set NEWT_CODE to at least 8 characters' : !allowed(req.headers.authorization, code) ? 'The Newt code is needed' : '';
   if (req.method === 'GET') return res.status(200).json(why ? { on: false, why } : { on: true });
   if (req.method !== 'POST') return res.status(405).json({ code: 'bad_request' });
   if (why) return res.status(403).json({ code: 'not_set_up' });
